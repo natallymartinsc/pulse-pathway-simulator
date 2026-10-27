@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as FilaRouteImport } from './routes/fila'
+import { Route as IaRouteImport } from './routes/ia'
+import { Route as IndicadoresRouteImport } from './routes/indicadores'
+import { Route as LaudadosRouteImport } from './routes/laudados'
+import { Route as PacientesRouteImport } from './routes/pacientes'
+import { Route as EcgIdRouteImport } from './routes/ecg.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilaRoute = FilaRouteImport.update({
+  id: '/fila',
+  path: '/fila',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IaRoute = IaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndicadoresRoute = IndicadoresRouteImport.update({
+  id: '/indicadores',
+  path: '/indicadores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaudadosRoute = LaudadosRouteImport.update({
+  id: '/laudados',
+  path: '/laudados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PacientesRoute = PacientesRouteImport.update({
+  id: '/pacientes',
+  path: '/pacientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcgIdRoute = EcgIdRouteImport.update({
+  id: '/ecg/$id',
+  path: '/ecg/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/fila': typeof FilaRoute
+  '/ia': typeof IaRoute
+  '/indicadores': typeof IndicadoresRoute
+  '/laudados': typeof LaudadosRoute
+  '/pacientes': typeof PacientesRoute
+  '/ecg/$id': typeof EcgIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/fila': typeof FilaRoute
+  '/ia': typeof IaRoute
+  '/indicadores': typeof IndicadoresRoute
+  '/laudados': typeof LaudadosRoute
+  '/pacientes': typeof PacientesRoute
+  '/ecg/$id': typeof EcgIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/fila': typeof FilaRoute
+  '/ia': typeof IaRoute
+  '/indicadores': typeof IndicadoresRoute
+  '/laudados': typeof LaudadosRoute
+  '/pacientes': typeof PacientesRoute
+  '/ecg/$id': typeof EcgIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/configuracoes'
+    | '/fila'
+    | '/ia'
+    | '/indicadores'
+    | '/laudados'
+    | '/pacientes'
+    | '/ecg/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/configuracoes'
+    | '/fila'
+    | '/ia'
+    | '/indicadores'
+    | '/laudados'
+    | '/pacientes'
+    | '/ecg/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/configuracoes'
+    | '/fila'
+    | '/ia'
+    | '/indicadores'
+    | '/laudados'
+    | '/pacientes'
+    | '/ecg/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  FilaRoute: typeof FilaRoute
+  IaRoute: typeof IaRoute
+  IndicadoresRoute: typeof IndicadoresRoute
+  LaudadosRoute: typeof LaudadosRoute
+  PacientesRoute: typeof PacientesRoute
+  EcgIdRoute: typeof EcgIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fila': {
+      id: '/fila'
+      path: '/fila'
+      fullPath: '/fila'
+      preLoaderRoute: typeof FilaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ia': {
+      id: '/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof IaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/indicadores': {
+      id: '/indicadores'
+      path: '/indicadores'
+      fullPath: '/indicadores'
+      preLoaderRoute: typeof IndicadoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laudados': {
+      id: '/laudados'
+      path: '/laudados'
+      fullPath: '/laudados'
+      preLoaderRoute: typeof LaudadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pacientes': {
+      id: '/pacientes'
+      path: '/pacientes'
+      fullPath: '/pacientes'
+      preLoaderRoute: typeof PacientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecg/$id': {
+      id: '/ecg/$id'
+      path: '/ecg/$id'
+      fullPath: '/ecg/$id'
+      preLoaderRoute: typeof EcgIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  FilaRoute: FilaRoute,
+  IaRoute: IaRoute,
+  IndicadoresRoute: IndicadoresRoute,
+  LaudadosRoute: LaudadosRoute,
+  PacientesRoute: PacientesRoute,
+  EcgIdRoute: EcgIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

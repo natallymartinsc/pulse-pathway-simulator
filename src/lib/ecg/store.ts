@@ -135,9 +135,11 @@ export const actions = {
 };
 const bump = (v: string) => v.replace(/(\d+)$/, (m) => String(+m + 1));
 
-export function useEcgStore<T>(sel: (s: State) => T): T {
-  return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => sel(state), () => sel(state));
+const sub = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+export function useEcgStore(): State {
+  return useSyncExternalStore(sub, () => state, () => state);
 }
+export type { State as EcgState };
 
 const signalCache = new Map<string, EcgSignal>();
 export function getSignal(id: string): EcgSignal {

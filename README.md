@@ -20,5 +20,16 @@ Prefer working locally? You need Node.js and npm — [install with nvm](https://
 git clone <this-repository-url>
 cd <repository-name>
 npm i
-npm run dev
+cp .env.example .env   # gere um JWT_ACCESS_SECRET próprio
+npm run db:seed        # banco local fictício em .data/pglite
+npm run dev            # http://localhost:8090
+npm test
 ```
+
+## Autenticação e autorização
+
+A aplicação tem login com JWT (access token em memória + refresh token rotativo em cookie HttpOnly),
+RBAC com três perfis (DOCTOR, MANAGER, ADMIN), isolamento por organização e verificação de dono nos laudos.
+Documentação didática, matriz de autorização e revisão de segurança em [`docs/seguranca/`](docs/seguranca/README.md).
+
+> Ambiente atual: **somente local**. O build do GitHub Pages é estático e não executa a API.

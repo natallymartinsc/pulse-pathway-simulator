@@ -9,201 +9,309 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
-import { Route as FilaRouteImport } from './routes/fila'
-import { Route as IaRouteImport } from './routes/ia'
-import { Route as IndicadoresRouteImport } from './routes/indicadores'
-import { Route as LaudadosRouteImport } from './routes/laudados'
-import { Route as PacientesRouteImport } from './routes/pacientes'
-import { Route as EcgIdRouteImport } from './routes/ecg.$id'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AcessoNegadoRouteImport } from './routes/acesso-negado'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
+import { Route as AppFilaRouteImport } from './routes/_app/fila'
+import { Route as AppIaRouteImport } from './routes/_app/ia'
+import { Route as AppIndicadoresRouteImport } from './routes/_app/indicadores'
+import { Route as AppLaudadosRouteImport } from './routes/_app/laudados'
+import { Route as AppPacientesRouteImport } from './routes/_app/pacientes'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as AppEcgIdRouteImport } from './routes/_app/ecg.$id'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcessoNegadoRoute = AcessoNegadoRouteImport.update({
+  id: '/acesso-negado',
+  path: '/acesso-negado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const FilaRoute = FilaRouteImport.update({
+const AppFilaRoute = AppFilaRouteImport.update({
   id: '/fila',
   path: '/fila',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const IaRoute = IaRouteImport.update({
+const AppIaRoute = AppIaRouteImport.update({
   id: '/ia',
   path: '/ia',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const IndicadoresRoute = IndicadoresRouteImport.update({
+const AppIndicadoresRoute = AppIndicadoresRouteImport.update({
   id: '/indicadores',
   path: '/indicadores',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const LaudadosRoute = LaudadosRouteImport.update({
+const AppLaudadosRoute = AppLaudadosRouteImport.update({
   id: '/laudados',
   path: '/laudados',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const PacientesRoute = PacientesRouteImport.update({
+const AppPacientesRoute = AppPacientesRouteImport.update({
   id: '/pacientes',
   path: '/pacientes',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EcgIdRoute = EcgIdRouteImport.update({
+const AppEcgIdRoute = AppEcgIdRouteImport.update({
   id: '/ecg/$id',
   path: '/ecg/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fila': typeof FilaRoute
-  '/ia': typeof IaRoute
-  '/indicadores': typeof IndicadoresRoute
-  '/laudados': typeof LaudadosRoute
-  '/pacientes': typeof PacientesRoute
-  '/ecg/$id': typeof EcgIdRoute
+  '/': typeof AppIndexRoute
+  '/acesso-negado': typeof AcessoNegadoRoute
+  '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/configuracoes': typeof AppConfiguracoesRoute
+  '/fila': typeof AppFilaRoute
+  '/ia': typeof AppIaRoute
+  '/indicadores': typeof AppIndicadoresRoute
+  '/laudados': typeof AppLaudadosRoute
+  '/pacientes': typeof AppPacientesRoute
+  '/api/$': typeof ApiSplatRoute
+  '/ecg/$id': typeof AppEcgIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fila': typeof FilaRoute
-  '/ia': typeof IaRoute
-  '/indicadores': typeof IndicadoresRoute
-  '/laudados': typeof LaudadosRoute
-  '/pacientes': typeof PacientesRoute
-  '/ecg/$id': typeof EcgIdRoute
+  '/acesso-negado': typeof AcessoNegadoRoute
+  '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/configuracoes': typeof AppConfiguracoesRoute
+  '/fila': typeof AppFilaRoute
+  '/ia': typeof AppIaRoute
+  '/indicadores': typeof AppIndicadoresRoute
+  '/laudados': typeof AppLaudadosRoute
+  '/pacientes': typeof AppPacientesRoute
+  '/api/$': typeof ApiSplatRoute
+  '/': typeof AppIndexRoute
+  '/ecg/$id': typeof AppEcgIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fila': typeof FilaRoute
-  '/ia': typeof IaRoute
-  '/indicadores': typeof IndicadoresRoute
-  '/laudados': typeof LaudadosRoute
-  '/pacientes': typeof PacientesRoute
-  '/ecg/$id': typeof EcgIdRoute
+  '/_app': typeof AppRouteWithChildren
+  '/acesso-negado': typeof AcessoNegadoRoute
+  '/login': typeof LoginRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/_app/configuracoes': typeof AppConfiguracoesRoute
+  '/_app/fila': typeof AppFilaRoute
+  '/_app/ia': typeof AppIaRoute
+  '/_app/indicadores': typeof AppIndicadoresRoute
+  '/_app/laudados': typeof AppLaudadosRoute
+  '/_app/pacientes': typeof AppPacientesRoute
+  '/api/$': typeof ApiSplatRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/ecg/$id': typeof AppEcgIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/acesso-negado'
+    | '/login'
+    | '/redefinir-senha'
     | '/configuracoes'
     | '/fila'
     | '/ia'
     | '/indicadores'
     | '/laudados'
     | '/pacientes'
+    | '/api/$'
     | '/ecg/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/acesso-negado'
+    | '/login'
+    | '/redefinir-senha'
     | '/configuracoes'
     | '/fila'
     | '/ia'
     | '/indicadores'
     | '/laudados'
     | '/pacientes'
+    | '/api/$'
+    | '/'
     | '/ecg/$id'
   id:
     | '__root__'
-    | '/'
-    | '/configuracoes'
-    | '/fila'
-    | '/ia'
-    | '/indicadores'
-    | '/laudados'
-    | '/pacientes'
-    | '/ecg/$id'
+    | '/_app'
+    | '/acesso-negado'
+    | '/login'
+    | '/redefinir-senha'
+    | '/_app/configuracoes'
+    | '/_app/fila'
+    | '/_app/ia'
+    | '/_app/indicadores'
+    | '/_app/laudados'
+    | '/_app/pacientes'
+    | '/api/$'
+    | '/_app/'
+    | '/_app/ecg/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ConfiguracoesRoute: typeof ConfiguracoesRoute
-  FilaRoute: typeof FilaRoute
-  IaRoute: typeof IaRoute
-  IndicadoresRoute: typeof IndicadoresRoute
-  LaudadosRoute: typeof LaudadosRoute
-  PacientesRoute: typeof PacientesRoute
-  EcgIdRoute: typeof EcgIdRoute
+  AppRoute: typeof AppRouteWithChildren
+  AcessoNegadoRoute: typeof AcessoNegadoRoute
+  LoginRoute: typeof LoginRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  ApiSplatRoute: typeof ApiSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acesso-negado': {
+      id: '/acesso-negado'
+      path: '/acesso-negado'
+      fullPath: '/acesso-negado'
+      preLoaderRoute: typeof AcessoNegadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/configuracoes': {
-      id: '/configuracoes'
+    '/_app/configuracoes': {
+      id: '/_app/configuracoes'
       path: '/configuracoes'
       fullPath: '/configuracoes'
-      preLoaderRoute: typeof ConfiguracoesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppConfiguracoesRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/fila': {
-      id: '/fila'
+    '/_app/fila': {
+      id: '/_app/fila'
       path: '/fila'
       fullPath: '/fila'
-      preLoaderRoute: typeof FilaRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppFilaRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/ia': {
-      id: '/ia'
+    '/_app/ia': {
+      id: '/_app/ia'
       path: '/ia'
       fullPath: '/ia'
-      preLoaderRoute: typeof IaRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIaRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/indicadores': {
-      id: '/indicadores'
+    '/_app/indicadores': {
+      id: '/_app/indicadores'
       path: '/indicadores'
       fullPath: '/indicadores'
-      preLoaderRoute: typeof IndicadoresRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndicadoresRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/laudados': {
-      id: '/laudados'
+    '/_app/laudados': {
+      id: '/_app/laudados'
       path: '/laudados'
       fullPath: '/laudados'
-      preLoaderRoute: typeof LaudadosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppLaudadosRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/pacientes': {
-      id: '/pacientes'
+    '/_app/pacientes': {
+      id: '/_app/pacientes'
       path: '/pacientes'
       fullPath: '/pacientes'
-      preLoaderRoute: typeof PacientesRouteImport
+      preLoaderRoute: typeof AppPacientesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ecg/$id': {
-      id: '/ecg/$id'
+    '/_app/ecg/$id': {
+      id: '/_app/ecg/$id'
       path: '/ecg/$id'
       fullPath: '/ecg/$id'
-      preLoaderRoute: typeof EcgIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppEcgIdRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppConfiguracoesRoute: typeof AppConfiguracoesRoute
+  AppFilaRoute: typeof AppFilaRoute
+  AppIaRoute: typeof AppIaRoute
+  AppIndicadoresRoute: typeof AppIndicadoresRoute
+  AppLaudadosRoute: typeof AppLaudadosRoute
+  AppPacientesRoute: typeof AppPacientesRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppEcgIdRoute: typeof AppEcgIdRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppConfiguracoesRoute: AppConfiguracoesRoute,
+  AppFilaRoute: AppFilaRoute,
+  AppIaRoute: AppIaRoute,
+  AppIndicadoresRoute: AppIndicadoresRoute,
+  AppLaudadosRoute: AppLaudadosRoute,
+  AppPacientesRoute: AppPacientesRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppEcgIdRoute: AppEcgIdRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ConfiguracoesRoute: ConfiguracoesRoute,
-  FilaRoute: FilaRoute,
-  IaRoute: IaRoute,
-  IndicadoresRoute: IndicadoresRoute,
-  LaudadosRoute: LaudadosRoute,
-  PacientesRoute: PacientesRoute,
-  EcgIdRoute: EcgIdRoute,
+  AppRoute: AppRouteWithChildren,
+  AcessoNegadoRoute: AcessoNegadoRoute,
+  LoginRoute: LoginRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
+  ApiSplatRoute: ApiSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

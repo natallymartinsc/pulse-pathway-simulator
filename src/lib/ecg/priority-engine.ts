@@ -59,12 +59,15 @@ export function classify(ai: AiAnalysisResult | undefined, cfg: PriorityConfig =
   return { ...base, priority: p, reason: best?.why ?? "Nenhuma regra prioritária acionada (não implica exame normal)", slaMinutes: cfg.slaMinutes[p] };
 }
 
-export function basePriority(exam: Exam): Priority {
+/** Campos mínimos para priorizar: serve tanto para o tipo de domínio quanto para o DTO da API. */
+export type Prioritizable = Pick<Exam, "receivedAt" | "status" | "decision"> & { manualPriority?: { priority: Priority } };
+
+export function basePriority(exam: Prioritizable): Priority {
   return exam.manualPriority?.priority ?? exam.decision?.priority ?? "NC";
 }
 
 /** Effective priority including aging escalation (never escalates P0, never below P1 from aging). */
-export function effectivePriority(exam: Exam, now: number, cfg: PriorityConfig = DEFAULT_CONFIG): { priority: Priority; escalated: boolean } {
+export function effectivePriority(exam: Prioritizable, now: number, cfg: PriorityConfig = DEFAULT_CONFIG): { priority: Priority; escalated: boolean } {
   const p = basePriority(exam);
   const waitMin = (now - exam.receivedAt) / 60000;
   const sla = cfg.slaMinutes[p];
@@ -76,10 +79,10 @@ export function effectivePriority(exam: Exam, now: number, cfg: PriorityConfig =
 }
 
 const OPEN: Exam["status"][] = ["recebido", "validando", "aguardando_ia", "contingencia", "aguardando_laudo", "em_laudo"];
-export const isOpen = (e: Exam) => OPEN.includes(e.status);
+export const isOpen = (e: Pick<Exam, "status">) => OPEN.includes(e.status);
 
 /** Queue order: exams in reporting stay pinned with their doctor; then priority, SLA consumption, arrival. */
-export function sortQueue(exams: Exam[], now: number, cfg: PriorityConfig = DEFAULT_CONFIG): Exam[] {
+export function sortQueue<T extends Prioritizable>(exams: T[], now: number, cfg: PriorityConfig = DEFAULT_CONFIG): T[] {
   return exams.filter(isOpen).sort((a, b) => {
     const pa = priorityRank(effectivePriority(a, now, cfg).priority);
     const pb = priorityRank(effectivePriority(b, now, cfg).priority);

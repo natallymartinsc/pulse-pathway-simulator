@@ -9,6 +9,10 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    // Os testes do servidor sobem um Postgres em memória (PGlite) e usam Argon2 com
+    // parâmetros reais de produção: são mais lentos que testes de unidade comuns.
+    testTimeout: 30_000,
+    hookTimeout: 120_000,
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

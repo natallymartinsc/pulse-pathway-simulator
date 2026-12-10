@@ -2,19 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, ExternalLink, Clock3 } from "lucide-react";
-import { useEcgStore } from "@/lib/ecg/store";
+import { withCentral } from "@/components/ecg/with-central";
+import { requirePermission } from "@/lib/auth/guards";
+import type { CentralSnapshot } from "@/lib/api/types";
 import { effectivePriority, sortQueue } from "@/lib/ecg/priority-engine";
 import { DemoBadge, fmtDateTime, fmtWait, NI, PageHeader, PriorityBadge, StatusBadge, useNow } from "@/components/ecg/ui-bits";
 import { Input } from "@/components/ui/input";
 import type { Priority } from "@/lib/ecg/types";
 
-export const Route = createFileRoute("/fila")({
+export const Route = createFileRoute("/_app/fila")({
   head: () => ({ meta: [{ title: "Fila de ECGs — CardioTriagem" }, { name: "description", content: "Fila de ECGs da plataforma de priorização de ECGs." }, { property: "og:title", content: "Fila de ECGs — CardioTriagem" }, { property: "og:description", content: "Fila de ECGs da plataforma de priorização de ECGs." }] }),
-  component: QueuePage,
+  beforeLoad: requirePermission("exams:read"),
+  component: withCentral(QueuePage),
 });
 
-function QueuePage() {
-  const store = useEcgStore();
+function QueuePage({ store }: { store: CentralSnapshot }) {
   const now = useNow(10000);
   const [query, setQuery] = useState("");
   const [priority, setPriority] = useState("todas");
@@ -25,7 +27,7 @@ function QueuePage() {
     const patient = store.patients.find((p) => p.id === e.patientId);
     const q = query.trim().toLocaleLowerCase("pt-BR");
     const ep = effectivePriority(e, now, store.config).priority;
-    return (!q || e.id.toLocaleLowerCase().includes(q) || patient?.name.toLocaleLowerCase("pt-BR").includes(q) || patient?.id.toLocaleLowerCase().includes(q))
+    return (!q || e.code.toLocaleLowerCase().includes(q) || patient?.name.toLocaleLowerCase("pt-BR").includes(q) || patient?.code.toLocaleLowerCase().includes(q))
       && (priority === "todas" || ep === priority)
       && (status === "todos" || e.status === status)
       && (unit === "todas" || e.unit === unit)
@@ -41,7 +43,7 @@ function QueuePage() {
       <SelectFilter label="Prioridade" value={priority} onChange={setPriority} options={[["todas", "Todas as prioridades"], ["P0", "P0 · Crítico"], ["P1", "P1 · Alta"], ["P2", "P2 · Intermediária"], ["P3", "P3 · Rotina"], ["NC", "Não classificado"]]} />
       <SelectFilter label="Status" value={status} onChange={setStatus} options={[["todos", "Todos os status"], ["aguardando_laudo", "Aguardando laudo"], ["em_laudo", "Em laudo"], ["contingencia", "Contingência humana"], ["aguardando_ia", "Aguardando IA"], ["recebido", "Recebido"], ["validando", "Validando"]]} />
       <SelectFilter label="Unidade" value={unit} onChange={setUnit} options={[["todas", "Todas as unidades"], ...Array.from(new Set(store.exams.map((e) => e.unit))).sort().map((u) => [u, u] as [string, string])]} />
-      <SelectFilter label="Responsável" value={doctor} onChange={setDoctor} options={[["todos", "Todos os responsáveis"], ["sem-responsavel", "Sem responsável"], ...Array.from(new Set(store.exams.map((e) => e.assignedTo).filter(Boolean))).map((d) => [d!, d!] as [string, string])]} />
+      <SelectFilter label="Responsável" value={doctor} onChange={setDoctor} options={[["todos", "Todos os responsáveis"], ["sem-responsavel", "Sem responsável"], ...Array.from(new Map(store.exams.filter((e) => e.assignedTo).map((e) => [e.assignedTo!, e.assignedToName ?? "—"]))).map(([id, name]) => [id, name] as [string, string])]} />
     </div>
     <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground"><span className="flex items-center gap-1"><SlidersHorizontal className="h-3.5 w-3.5" />Ordenação: prioridade efetiva, consumo do prazo e horário de recebimento</span><span>{queue.length} resultado{queue.length === 1 ? "" : "s"}</span></div>
     <div className="overflow-hidden rounded-xl border bg-card">
@@ -54,10 +56,10 @@ function QueuePage() {
               const eff = effectivePriority(e, now, store.config);
               const finding = e.ai?.findings[0];
               const score = finding ? ` · ${(finding.score * 100).toFixed(0)}%` : "";
-              return <tr key={e.id} className={`transition-colors hover:bg-muted/40 ${e.flashAt ? "animate-row-flash" : ""}`}>
+              return <tr key={e.id} className={`transition-colors hover:bg-muted/40 ${now - e.receivedAt < 15_000 ? "animate-row-flash" : ""}`}>
                 <td className="px-3 py-3 font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</td>
                 <td className="px-3 py-3"><PriorityBadge p={eff.priority} escalated={eff.escalated} /></td>
-                <td className="px-3 py-3"><div className="font-mono font-semibold text-foreground">{e.id}</div><div className="mt-1 whitespace-nowrap font-medium">{patient?.name ?? NI}</div><div className="font-mono text-[10px] text-muted-foreground">{patient?.id ?? NI}</div></td>
+                <td className="px-3 py-3"><div className="font-mono font-semibold text-foreground">{e.code}</div><div className="mt-1 whitespace-nowrap font-medium">{patient?.name ?? NI}</div><div className="font-mono text-[10px] text-muted-foreground">{patient?.code ?? NI}</div></td>
                 <td className="whitespace-nowrap px-3 py-3">{patient ? `${Math.floor((now - new Date(patient.birthDate).getTime()) / (365.25 * 86400000))} anos` : NI}<div className="mt-1 text-muted-foreground">{patient?.sex === "F" ? "Feminino" : patient?.sex === "M" ? "Masculino" : NI}</div></td>
                 <td className="px-3 py-3">{e.unit}</td>
                 <td className="whitespace-nowrap px-3 py-3 text-muted-foreground">{fmtDateTime(e.performedAt)}</td>
@@ -65,7 +67,7 @@ function QueuePage() {
                 <td className="max-w-52.5 px-3 py-3"><div className="truncate" title={finding?.label ?? "Sem resultado disponível"}>{finding?.label ?? (e.status === "contingencia" ? "Triagem humana necessária" : e.ai ? "Nenhuma regra prioritária sinalizada" : "Análise pendente")}</div><div className="mt-1 text-[10px] text-muted-foreground">{finding ? `Score auxiliar${score}` : e.ai?.analysis_status ?? "Não classificado"}</div></td>
                 <td className="whitespace-nowrap px-3 py-3"><span className={`inline-flex items-center gap-1 font-mono ${eff.escalated ? "font-semibold text-p1" : ""}`}><Clock3 className="h-3 w-3" />{fmtWait(now - e.receivedAt)}</span></td>
                 <td className="px-3 py-3"><StatusBadge s={e.status} /></td>
-                <td className="whitespace-nowrap px-3 py-3 text-muted-foreground">{e.assignedTo?.replace(" (demo)", "") ?? "—"}</td>
+                <td className="whitespace-nowrap px-3 py-3 text-muted-foreground">{e.assignedToName ?? "—"}</td>
                 <td className="px-3 py-3"><Link to="/ecg/$id" params={{ id: e.id }} className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-primary px-2.5 py-1.5 font-medium text-primary-foreground hover:bg-primary/90">Visualizar ECG <ExternalLink className="h-3 w-3" /></Link></td>
               </tr>;
             })}

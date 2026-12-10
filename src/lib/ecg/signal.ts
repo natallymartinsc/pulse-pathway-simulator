@@ -51,3 +51,19 @@ export function syntheticEcg(seed: number, opts: { hr?: number; stElevation?: nu
   }
   return { sampleRate, durationSec, leads, artifacts, synthetic: true };
 }
+
+const signalCache = new Map<string, EcgSignal>();
+
+/**
+ * Sinal sintético determinístico de um exame: mesma semente (código) => mesmo
+ * traçado em qualquer navegador. O cenário só ajusta a aparência da demonstração.
+ */
+export function signalForExam(code: string, scenario?: string): EcgSignal {
+  let s = signalCache.get(code);
+  if (!s) {
+    const seed = [...code].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+    s = syntheticEcg(seed, { stElevation: scenario === "critical" ? 0.25 : 0, hr: scenario === "high" ? 125 : undefined, noisy: scenario === "poor" || seed % 5 === 0 });
+    signalCache.set(code, s);
+  }
+  return s;
+}

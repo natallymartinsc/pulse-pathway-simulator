@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Ambiente local (segredos) e dados do banco embarcado / e-mails de desenvolvimento
+.env
+.env.*
+!.env.example
+.data/

@@ -87,7 +87,7 @@ Use a mesma sessão para guardar o cookie de refresh:
 
 ```powershell
 $s = New-Object Microsoft.PowerShell.Commands.WebRequestSession
-$body = @{ email = "medica@alfa.demo"; password = "<sua SEED_PASSWORD>" } | ConvertTo-Json
+$body = @{ email = "medica@ufcspa.edu.br"; password = "<sua SEED_PASSWORD>" } | ConvertTo-Json
 $r = Invoke-RestMethod http://localhost:8090/api/auth/login -Method Post -ContentType application/json -Body $body -WebSession $s
 $h = @{ Authorization = "Bearer $($r.accessToken)" }
 ```

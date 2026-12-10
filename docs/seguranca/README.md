@@ -49,11 +49,11 @@ Usuários de demonstração (senha = `SEED_PASSWORD` do seu `.env`, ou a gerada 
 
 | E-mail | Perfil | Organização |
 |---|---|---|
-| `medica@alfa.demo`, `medico@alfa.demo` | DOCTOR | Alfa |
-| `gestora@alfa.demo` | MANAGER | Alfa |
-| `admin@alfa.demo` | ADMIN | Alfa |
-| `inativo@alfa.demo` | DOCTOR desativado | Alfa |
-| `medica@beta.demo`, `admin@beta.demo` | DOCTOR / ADMIN | Beta (para testar isolamento) |
+| `medica@ufcspa.edu.br`, `medico@ufcspa.edu.br` | DOCTOR | Alfa |
+| `gestora@ufcspa.edu.br` | MANAGER | Alfa |
+| `admin@ufcspa.edu.br` | ADMIN | Alfa |
+| `inativo@ufcspa.edu.br` | DOCTOR desativado | Alfa |
+| `medica.beta@ufcspa.edu.br`, `admin.beta@ufcspa.edu.br` | DOCTOR / ADMIN | Beta (para testar isolamento) |
 
 E-mails de "esqueci minha senha" ficam em `.data/outbox/`. Para recomeçar do zero, apague a pasta `.data/pglite`
 manualmente e rode o seed de novo. O seed nunca apaga dados sozinho.

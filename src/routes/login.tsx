@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { errorMessage } from "@/lib/api/hooks";
 import { login, requestPasswordReset } from "@/lib/auth/actions";
 import { safeRedirectTarget } from "@/lib/auth/guards";
@@ -60,12 +61,12 @@ function LoginPage() {
           <form onSubmit={onSubmit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
               <Label htmlFor="email">E-mail</Label>
-              <Input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input id="email" type="email" autoComplete="username" placeholder="nome@ufcspa.edu.br" required value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             {mode === "login" && (
               <div className="space-y-1.5">
                 <Label htmlFor="password">Senha</Label>
-                <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                <PasswordInput id="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
               </div>
             )}
             {error && <p role="alert" className="rounded-md bg-p0/10 p-2 text-sm text-p0">{error}</p>}

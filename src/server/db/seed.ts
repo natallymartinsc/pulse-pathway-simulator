@@ -48,11 +48,11 @@ export async function seedDemo(db: Db, password: string) {
     password,
     exams: 24,
     users: [
-      { email: "medica@alfa.demo", name: "Dra. Helena Duarte", role: "DOCTOR" },
-      { email: "medico@alfa.demo", name: "Dr. Rafael Lima", role: "DOCTOR" },
-      { email: "gestora@alfa.demo", name: "Marta Gestora", role: "MANAGER" },
-      { email: "admin@alfa.demo", name: "Admin Alfa", role: "ADMIN" },
-      { email: "inativo@alfa.demo", name: "Usuário Desativado", role: "DOCTOR", status: "disabled" },
+      { email: "medica@ufcspa.edu.br", name: "Dra. Helena Duarte", role: "DOCTOR" },
+      { email: "medico@ufcspa.edu.br", name: "Dr. Rafael Lima", role: "DOCTOR" },
+      { email: "gestora@ufcspa.edu.br", name: "Marta Gestora", role: "MANAGER" },
+      { email: "admin@ufcspa.edu.br", name: "Admin Alfa", role: "ADMIN" },
+      { email: "inativo@ufcspa.edu.br", name: "Usuário Desativado", role: "DOCTOR", status: "disabled" },
     ],
   });
   const b = await seedOrganization(db, {
@@ -60,13 +60,14 @@ export async function seedDemo(db: Db, password: string) {
     password,
     exams: 8,
     users: [
-      { email: "medica@beta.demo", name: "Dra. Beatriz Souza", role: "DOCTOR" },
-      { email: "admin@beta.demo", name: "Admin Beta", role: "ADMIN" },
+      // E-mail é único no sistema todo: a 2ª organização usa o sufixo ".beta".
+      { email: "medica.beta@ufcspa.edu.br", name: "Dra. Beatriz Souza", role: "DOCTOR" },
+      { email: "admin.beta@ufcspa.edu.br", name: "Admin Beta", role: "ADMIN" },
     ],
   });
 
   // Alguns exames já laudados, para o histórico e as métricas terem conteúdo.
-  const doctor = a.users["medica@alfa.demo"];
+  const doctor = a.users["medica@ufcspa.edu.br"];
   for (const exam of a.exams.slice(-6)) {
     await db.update(exams).set({
       assignedTo: doctor.id,

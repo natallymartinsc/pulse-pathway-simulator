@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { errorMessage } from "@/lib/api/hooks";
 import { resetPassword } from "@/lib/auth/actions";
 
@@ -57,8 +57,8 @@ function ResetPasswordPage() {
             <p className="text-sm text-muted-foreground">Link inválido ou incompleto. Solicite uma nova redefinição na tela de login.</p>
           ) : (
             <form onSubmit={onSubmit} className="space-y-4">
-              <div className="space-y-1.5"><Label htmlFor="pw">Nova senha (mín. 12 caracteres)</Label><Input id="pw" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
-              <div className="space-y-1.5"><Label htmlFor="pw2">Confirmar nova senha</Label><Input id="pw2" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label htmlFor="pw">Nova senha (mín. 12 caracteres)</Label><PasswordInput id="pw" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label htmlFor="pw2">Confirmar nova senha</Label><PasswordInput id="pw2" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /></div>
               {error && <p role="alert" className="rounded-md bg-p0/10 p-2 text-sm text-p0">{error}</p>}
               <Button type="submit" className="w-full" disabled={status === "busy"}>Salvar nova senha</Button>
             </form>

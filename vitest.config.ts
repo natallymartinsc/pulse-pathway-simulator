@@ -8,9 +8,17 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: ["{src,backend,shared}/**/*.{test,spec}.{ts,tsx}"],
+    // Os testes do backend sobem um Postgres em memória (PGlite) e usam Argon2 com
+    // parâmetros reais de produção: são mais lentos que testes de unidade comuns.
+    testTimeout: 30_000,
+    hookTimeout: 120_000,
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@backend": path.resolve(__dirname, "./backend"),
+      "@shared": path.resolve(__dirname, "./shared"),
+      "@": path.resolve(__dirname, "./src"),
+    },
   },
 });

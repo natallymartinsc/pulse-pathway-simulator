@@ -64,7 +64,10 @@ export function usePermission(permission: string) {
 // ---------- Sincronização entre abas ----------
 // Logout em uma aba encerra a sessão nas outras (o cookie é compartilhado e já foi revogado).
 type TabMessage = { type: "logout" };
-const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("cardiotriagem-auth") : null;
+// Só no NAVEGADOR. O Node 22 também tem BroadcastChannel, e um canal com listener mantém
+// o processo vivo para sempre: no build do GitHub Pages (pré-geração do HTML, que carrega
+// este módulo no servidor) o `npm run build` terminava o trabalho e nunca encerrava.
+const channel = typeof window !== "undefined" && typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("cardiotriagem-auth") : null;
 
 export function broadcastLogout() {
   channel?.postMessage({ type: "logout" } satisfies TabMessage);

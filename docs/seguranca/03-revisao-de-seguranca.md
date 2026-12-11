@@ -79,10 +79,10 @@ Nada da arquitetura precisa ser reescrito; só trocar implementações atrás de
 
 | Hoje (local) | Na AWS | Onde trocar |
 |---|---|---|
-| PGlite em `.data/pglite` | RDS/Aurora PostgreSQL (`drizzle-orm/node-postgres` + `DATABASE_URL`) | `src/server/db/client.ts` |
+| PGlite em `.data/pglite` | RDS/Aurora PostgreSQL (`drizzle-orm/node-postgres` + `DATABASE_URL`) | `backend/db/client.ts` |
 | `.env` | Secrets Manager / SSM Parameter Store | variáveis de ambiente, mesmos nomes |
-| `FileOutboxMailer` | SES | `src/server/lib/mailer.ts` |
-| `MemoryRateLimitStore` | ElastiCache (Redis) | `src/server/middlewares/rateLimit.ts` |
+| `FileOutboxMailer` | SES | `backend/lib/mailer.ts` |
+| `MemoryRateLimitStore` | ElastiCache (Redis) | `backend/middlewares/rateLimit.ts` |
 | IP direto | ALB → `TRUST_PROXY=true` | `.env` |
 | `COOKIE_SECURE=true` | Mantém (HTTPS no ALB/CloudFront) | — |
 

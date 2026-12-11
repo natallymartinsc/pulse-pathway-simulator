@@ -5,14 +5,14 @@ import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContaine
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useMetrics, useSaveSettings, useSetAiOnline, useCentral } from "@/lib/api/hooks";
-import type { CentralSnapshot } from "@/lib/api/types";
+import type { CentralSnapshot } from "@shared/api/types";
 import { usePermission } from "@/lib/auth/session";
-import type { PriorityConfig } from "@/lib/ecg/priority-engine";
+import type { PriorityConfig } from "@shared/ecg/priority-engine";
 import { PageError, PageLoading, withCentral } from "./with-central";
 import { Button } from "@/components/ui/button";
-import { basePriority, effectivePriority, isOpen, sortQueue } from "@/lib/ecg/priority-engine";
+import { basePriority, effectivePriority, isOpen, sortQueue } from "@shared/ecg/priority-engine";
 import { fmtDateTime, fmtWait, NI, PageHeader, PriorityBadge, Stat, StatusBadge, useNow } from "./ui-bits";
-import type { Priority } from "@/lib/ecg/types";
+import type { Priority } from "@shared/ecg/types";
 
 export const AiPage = withCentral(AiView);
 

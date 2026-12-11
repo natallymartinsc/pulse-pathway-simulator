@@ -6,8 +6,8 @@
 
 | | Pergunta | Onde | Erro quando falha |
 |---|---|---|---|
-| **Autenticação** | *Quem é você?* | `src/server/middlewares/authenticate.ts` | **401** Unauthorized |
-| **Autorização** | *Você pode fazer ISTO, NESTE recurso?* | `src/server/middlewares/authorize.ts` + services | **403** Forbidden ou **404** Not Found |
+| **Autenticação** | *Quem é você?* | `backend/middlewares/authenticate.ts` | **401** Unauthorized |
+| **Autorização** | *Você pode fazer ISTO, NESTE recurso?* | `backend/middlewares/authorize.ts` + services | **403** Forbidden ou **404** Not Found |
 
 Ter um JWT válido **não** significa poder fazer qualquer coisa. O token só prova a identidade;
 cada rota ainda verifica a permissão (RBAC) e, quando há um recurso específico na URL, se ele
@@ -20,7 +20,7 @@ Um JWT tem três partes em Base64URL: `header.payload.assinatura`.
 - **Decodificar**: ler o payload. É só Base64. Qualquer pessoa faz isso (ex.: jwt.io). **Não prova nada.**
 - **Assinar**: o servidor calcula `HMAC-SHA256(header.payload, segredo)`. Só quem tem o segredo produz uma assinatura válida.
 - **Verificar**: recalcular a assinatura e conferir, além dela: algoritmo permitido, `exp`, `nbf`, `iss`, `aud`.
-  Só depois disso o conteúdo é confiável. Implementado em `src/server/auth/tokens.ts`.
+  Só depois disso o conteúdo é confiável. Implementado em `backend/auth/tokens.ts`.
 
 ```mermaid
 flowchart LR

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { Hono } from "hono";
-import { basePriority, isOpen } from "@/lib/ecg/priority-engine";
-import type { Priority } from "@/lib/ecg/types";
+import { basePriority, isOpen } from "@shared/ecg/priority-engine";
+import type { Priority } from "@shared/ecg/types";
 import { exams } from "../../db/schema";
 import { authenticate } from "../../middlewares/authenticate";
 import { authorize } from "../../middlewares/authorize";

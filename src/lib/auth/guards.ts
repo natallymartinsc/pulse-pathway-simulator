@@ -31,5 +31,7 @@ export const requirePermission = (permission: string) => () => {
  */
 export function safeRedirectTarget(target: unknown): string {
   if (typeof target !== "string" || !target.startsWith("/") || target.startsWith("//") || target.includes("\\")) return "/";
+  // Voltar para a própria tela de login depois de logar deixaria o usuário preso nela.
+  if (target === "/login" || target.startsWith("/login?") || target.startsWith("/login/") || target.startsWith("/login#")) return "/";
   return target;
 }

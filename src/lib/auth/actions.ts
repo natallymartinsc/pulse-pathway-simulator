@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { API_BASE, apiFetch, refreshSession } from "@/lib/api/client";
-import type { PublicUser } from "@/lib/api/types";
+import type { PublicUser } from "@shared/api/types";
 import { broadcastLogout, clearSession, getAuthState, setSession } from "./session";
 
 export async function login(email: string, password: string) {

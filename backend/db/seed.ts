@@ -1,5 +1,5 @@
 import { eq, sql } from "drizzle-orm";
-import { DEFAULT_CONFIG } from "@/lib/ecg/priority-engine";
+import { DEFAULT_CONFIG } from "@shared/ecg/priority-engine";
 import { hashPassword } from "../auth/password";
 import type { Role } from "../auth/permissions";
 import { simulateArrival } from "../modules/exams/exams.service";

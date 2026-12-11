@@ -4,8 +4,8 @@ import { Activity, ArrowRight, FileCheck2, HeartPulse, Timer, Wifi } from "lucid
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { withCentral } from "@/components/ecg/with-central";
 import { requirePermission } from "@/lib/auth/guards";
-import type { CentralSnapshot } from "@/lib/api/types";
-import { basePriority, effectivePriority, isOpen, sortQueue } from "@/lib/ecg/priority-engine";
+import type { CentralSnapshot } from "@shared/api/types";
+import { basePriority, effectivePriority, isOpen, sortQueue } from "@shared/ecg/priority-engine";
 import { fmtTime, fmtWait, PageHeader, PriorityBadge, Stat, StatusBadge, useNow } from "@/components/ecg/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 

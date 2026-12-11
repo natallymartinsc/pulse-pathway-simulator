@@ -2,6 +2,9 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
+    "backend/**/*.ts",
+    "shared/**/*.ts",
+    "scripts/**/*.ts",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js"
@@ -30,7 +33,9 @@
     "exactOptionalPropertyTypes": false,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@backend/*": ["./backend/*"],
+      "@shared/*": ["./shared/*"]
     }
   }
 }

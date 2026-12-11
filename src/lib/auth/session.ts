@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { PublicUser } from "@/lib/api/types";
+import type { PublicUser } from "@shared/api/types";
 
 /**
  * Estado de autenticação do navegador.

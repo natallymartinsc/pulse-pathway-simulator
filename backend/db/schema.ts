@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { boolean, index, integer, jsonb, pgEnum, pgSequence, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import type { AiAnalysisResult, Priority, PriorityDecision } from "@/lib/ecg/types";
-import type { PriorityConfig } from "@/lib/ecg/priority-engine";
+import type { AiAnalysisResult, Priority, PriorityDecision } from "@shared/ecg/types";
+import type { PriorityConfig } from "@shared/ecg/priority-engine";
 
 /**
  * Schema em dialeto PostgreSQL. Localmente roda no PGlite (Postgres embarcado);

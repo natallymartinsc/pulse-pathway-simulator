@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Maximize2, Minus, Plus, Grid3x3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LEADS } from "@/lib/ecg/signal";
-import type { EcgSignal } from "@/lib/ecg/types";
+import { LEADS } from "@shared/ecg/signal";
+import type { EcgSignal } from "@shared/ecg/types";
 import { cn } from "@/lib/utils";
 
 /**

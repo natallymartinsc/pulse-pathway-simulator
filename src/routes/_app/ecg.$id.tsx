@@ -8,13 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageError, PageLoading } from "@/components/ecg/with-central";
 import { ApiError } from "@/lib/api/client";
 import { useExamActions, useExamDetail } from "@/lib/api/hooks";
-import type { ExamDetail } from "@/lib/api/types";
+import type { ExamDetail } from "@shared/api/types";
 import { requirePermission } from "@/lib/auth/guards";
 import { useAuth, usePermission } from "@/lib/auth/session";
-import { signalForExam } from "@/lib/ecg/signal";
-import { basePriority, isOpen } from "@/lib/ecg/priority-engine";
+import { signalForExam } from "@shared/ecg/signal";
+import { basePriority, isOpen } from "@shared/ecg/priority-engine";
 import { DemoBadge, fmtDateTime, fmtWait, NI, PageHeader, PriorityBadge, StatusBadge, useNow } from "@/components/ecg/ui-bits";
-import type { Priority } from "@/lib/ecg/types";
+import type { Priority } from "@shared/ecg/types";
 
 export const Route = createFileRoute("/_app/ecg/$id")({
   head: () => ({ meta: [{ title: "Visualização de ECG — CardioTriagem" }, { name: "description", content: "Visualização de ECG da plataforma de priorização de ECGs." }, { property: "og:title", content: "Visualização de ECG — CardioTriagem" }, { property: "og:description", content: "Visualização de ECG da plataforma de priorização de ECGs." }] }),

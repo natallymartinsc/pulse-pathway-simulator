@@ -1,5 +1,5 @@
 import { clearSession, getAccessToken, setSession } from "@/lib/auth/session";
-import type { ApiErrorBody, PublicUser } from "./types";
+import type { ApiErrorBody, PublicUser } from "@shared/api/types";
 
 export const API_BASE = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api`;
 

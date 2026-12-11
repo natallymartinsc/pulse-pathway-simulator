@@ -8,9 +8,9 @@
 import { randomBytes } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { loadEnv } from "../src/server/config/env";
-import { createDb } from "../src/server/db/client";
-import { seedDemo } from "../src/server/db/seed";
+import { loadEnv } from "../backend/config/env";
+import { createDb } from "../backend/db/client";
+import { seedDemo } from "../backend/db/seed";
 
 const env = loadEnv();
 let password = process.env["SEED_PASSWORD"] ?? "";

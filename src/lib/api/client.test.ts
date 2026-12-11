@@ -69,6 +69,9 @@ describe("safeRedirectTarget (open redirect)", () => {
     ["/\\site-falso.example", "/"],
     ["javascript:alert(1)", "/"],
     [undefined, "/"],
+    ["/login", "/"],
+    ["/login?redirect=%2Flogin%3Fredirect%3D%252Ffila", "/"],
+    ["/login-ajuda", "/login-ajuda"],
   ])("%s => %s", (input, expected) => {
     expect(safeRedirectTarget(input)).toBe(expected);
   });

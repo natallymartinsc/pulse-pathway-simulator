@@ -14,7 +14,7 @@ flowchart LR
     UI[React + TanStack Router<br/>guardas de rota] --> AF[apiFetch<br/>Bearer em memória]
   end
   subgraph Servidor Node local
-    TS[TanStack Start<br/>src/routes/api/$.ts] --> H[API Hono<br/>src/server/app.ts]
+    TS[TanStack Start<br/>src/routes/api/$.ts] --> H[API Hono<br/>backend/app.ts]
     H --> MW[authenticate → authorize → validate → policy]
     MW --> SV[services]
     SV --> DB[(PGlite / Postgres<br/>.data/pglite)]
@@ -58,4 +58,4 @@ Usuários de demonstração (senha = `SEED_PASSWORD` do seu `.env`, ou a gerada 
 E-mails de "esqueci minha senha" ficam em `.data/outbox/`. Para recomeçar do zero, apague a pasta `.data/pglite`
 manualmente e rode o seed de novo. O seed nunca apaga dados sozinho.
 
-Alterou o schema (`src/server/db/schema.ts`)? Gere a migration com `npm run db:generate`.
+Alterou o schema (`backend/db/schema.ts`)? Gere a migration com `npm run db:generate`.

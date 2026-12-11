@@ -1,8 +1,8 @@
 import { and, desc, eq, inArray, isNull, ne, sql, type SQL } from "drizzle-orm";
-import type { AuditEventDTO, ExamDTO, PatientDTO } from "@/lib/api/types";
-import { DemoAiAdapter, type DemoHint } from "@/lib/ecg/ai-adapter";
-import { classify } from "@/lib/ecg/priority-engine";
-import type { Priority } from "@/lib/ecg/types";
+import type { AuditEventDTO, ExamDTO, PatientDTO } from "@shared/api/types";
+import { DemoAiAdapter, type DemoHint } from "@shared/ecg/ai-adapter";
+import { classify } from "@shared/ecg/priority-engine";
+import type { Priority } from "@shared/ecg/types";
 import type { Db } from "../../db/client";
 import { auditLogs, exams, orgSettings, patients, users } from "../../db/schema";
 import { audit } from "../../lib/audit";

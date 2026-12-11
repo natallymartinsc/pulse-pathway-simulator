@@ -1,7 +1,7 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
-import type { ManagedUser } from "@/lib/api/types";
+import type { ManagedUser } from "@shared/api/types";
 import { hashPassword } from "../../auth/password";
 import { ROLES } from "../../auth/permissions";
 import { revokeAllUserSessions } from "../../auth/session.service";

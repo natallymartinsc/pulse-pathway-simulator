@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { PriorityConfig } from "@/lib/ecg/priority-engine";
-import type { Priority } from "@/lib/ecg/types";
+import type { PriorityConfig } from "@shared/ecg/priority-engine";
+import type { Priority } from "@shared/ecg/types";
 import { ApiError, apiFetch } from "./client";
-import type { CentralSnapshot, ExamDetail } from "./types";
+import type { CentralSnapshot, ExamDetail } from "@shared/api/types";
 
 /** Dados da central (fila, dashboard, pacientes...). Atualiza sozinho a cada 10 s. */
 export function useCentral() {

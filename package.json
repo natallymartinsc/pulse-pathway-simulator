@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx scripts/seed.ts",
-    "test:security": "vitest run src/server"
+    "test:security": "vitest run backend"
   },
   "overrides": {
     "rolldown": "1.2.1"

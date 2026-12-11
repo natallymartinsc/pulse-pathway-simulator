@@ -1,5 +1,5 @@
-import type { PriorityConfig } from "@/lib/ecg/priority-engine";
-import type { AiAnalysisResult, ExamStatus, Priority, PriorityDecision } from "@/lib/ecg/types";
+import type { PriorityConfig } from "@shared/ecg/priority-engine";
+import type { AiAnalysisResult, ExamStatus, Priority, PriorityDecision } from "@shared/ecg/types";
 
 /** Contratos da API compartilhados entre backend e frontend (datas em epoch ms). */
 

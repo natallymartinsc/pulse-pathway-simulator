@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, ExternalLink, Clock3 } from "lucide-react";
 import { withCentral } from "@/components/ecg/with-central";
 import { requirePermission } from "@/lib/auth/guards";
-import type { CentralSnapshot } from "@/lib/api/types";
-import { effectivePriority, sortQueue } from "@/lib/ecg/priority-engine";
+import type { CentralSnapshot } from "@shared/api/types";
+import { effectivePriority, sortQueue } from "@shared/ecg/priority-engine";
 import { DemoBadge, fmtDateTime, fmtWait, NI, PageHeader, PriorityBadge, StatusBadge, useNow } from "@/components/ecg/ui-bits";
 import { Input } from "@/components/ui/input";
-import type { Priority } from "@/lib/ecg/types";
+import type { Priority } from "@shared/ecg/types";
 
 export const Route = createFileRoute("/_app/fila")({
   head: () => ({ meta: [{ title: "Fila de ECGs — CardioTriagem" }, { name: "description", content: "Fila de ECGs da plataforma de priorização de ECGs." }, { property: "og:title", content: "Fila de ECGs — CardioTriagem" }, { property: "og:description", content: "Fila de ECGs da plataforma de priorização de ECGs." }] }),

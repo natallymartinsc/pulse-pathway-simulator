@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import { HeartLoader } from "@/components/brand";
 import { useCentral, errorMessage } from "@/lib/api/hooks";
-import type { CentralSnapshot } from "@/lib/api/types";
+import type { CentralSnapshot } from "@shared/api/types";
 
 export function PageLoading({ label = "Carregando dados…" }: { label?: string }) {
-  return <div className="flex items-center gap-2 py-10 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />{label}</div>;
+  return <HeartLoader label={label} className="py-16" />;
 }
 
 export function PageError({ error }: { error: unknown }) {

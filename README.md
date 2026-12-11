@@ -82,9 +82,9 @@ completa está em [`docs/seguranca/`](docs/seguranca/README.md).
 
 | Módulo | O que faz |
 |---|---|
-| [`priority-engine.ts`](src/lib/ecg/priority-engine.ts) | Motor de prioridade: transforma os achados da IA em P0–P3 (ou NC, não classificado) por regras configuráveis. Cada prioridade tem um SLA (P0: 10 min … P3: 8 h). Um exame que espera além do SLA sobe de nível, para nenhum ficar esquecido na fila |
-| [`ai-adapter.ts`](src/lib/ecg/ai-adapter.ts) | Contrato com o serviço de IA. Hoje usa um adaptador **simulado**; para ligar um modelo real, basta trocar por um adaptador HTTP sem mexer nas telas |
-| [`signal.ts`](src/lib/ecg/signal.ts) | Gera sinais de ECG sintéticos de 12 derivações para a visualização. Não são dados fisiológicos reais |
+| [`priority-engine.ts`](shared/ecg/priority-engine.ts) | Motor de prioridade: transforma os achados da IA em P0–P3 (ou NC, não classificado) por regras configuráveis. Cada prioridade tem um SLA (P0: 10 min … P3: 8 h). Um exame que espera além do SLA sobe de nível, para nenhum ficar esquecido na fila |
+| [`ai-adapter.ts`](shared/ecg/ai-adapter.ts) | Contrato com o serviço de IA. Hoje usa um adaptador **simulado**; para ligar um modelo real, basta trocar por um adaptador HTTP sem mexer nas telas |
+| [`signal.ts`](shared/ecg/signal.ts) | Gera sinais de ECG sintéticos de 12 derivações para a visualização. Não são dados fisiológicos reais |
 
 ### Ferramentas
 
@@ -116,30 +116,51 @@ JavaScript enviado ao navegador.
 
 ## Estrutura de pastas
 
+O código está dividido em três camadas:
+
 ```text
-src/
-├── routes/              # Rotas (cada arquivo é uma URL)
-│   ├── _app/            #   telas logadas: dashboard, fila, ECG, laudados…
-│   ├── api/$.ts         #   ponte de /api/* para a API Hono
-│   └── login.tsx …      #   telas públicas
+src/                     # FRONTEND (o app do TanStack Start; o Lovable edita aqui)
+├── routes/              #   rotas: cada arquivo é uma URL
+│   ├── _app/            #     telas logadas: dashboard, fila, ECG, laudados…
+│   ├── api/$.ts         #     ponte de /api/* para o backend (único ponto de contato)
+│   └── login.tsx …      #     telas públicas
 ├── components/
-│   ├── ecg/             # Componentes do domínio (layout, visualizador de ECG)
-│   └── ui/              # Componentes base (shadcn/ui)
-├── lib/
-│   ├── api/             # Cliente HTTP e hooks do TanStack Query
-│   ├── auth/            # Sessão no navegador, login/logout, guardas de rota
-│   └── ecg/             # Motor de prioridade, adaptador de IA, sinal sintético
-└── server/              # Backend
-    ├── app.ts           #   montagem da API Hono
-    ├── auth/            #   JWT, senhas, sessões, permissões
-    ├── middlewares/     #   autenticação, autorização, validação, rate limit
-    ├── modules/         #   rotas e serviços: auth, exams, users, metrics, settings
-    ├── db/              #   schema Drizzle, conexão, seed
-    └── test/            #   testes de segurança e autorização
+│   ├── ecg/             #   componentes do domínio (layout, visualizador de ECG)
+│   └── ui/              #   componentes base (shadcn/ui)
+└── lib/
+    ├── api/             #   cliente HTTP e hooks do TanStack Query
+    └── auth/            #   sessão no navegador, login/logout, guardas de rota
+
+backend/                 # BACKEND (API Hono)
+├── app.ts               #   montagem da API
+├── auth/                #   JWT, senhas, sessões, permissões
+├── middlewares/         #   autenticação, autorização, validação, rate limit
+├── modules/             #   rotas e serviços: auth, exams, users, metrics, settings
+├── db/                  #   schema Drizzle, conexão, seed
+└── test/                #   testes de segurança e autorização
+
+shared/                  # COMPARTILHADO (usado pelo frontend e pelo backend)
+├── ecg/                 #   motor de prioridade, contrato da IA, sinal sintético, tipos
+└── api/types.ts         #   formato dos dados trocados pela API
+
 drizzle/                 # Migrations SQL geradas
 scripts/seed.ts          # Popula o banco local com dados fictícios
 docs/seguranca/          # Documentação de autenticação e autorização
 ```
+
+Regras entre as camadas (o `npm run lint` acusa erro se alguma for quebrada):
+
+- **`src/` não importa `backend/`.** O frontend fala com a API só por HTTP (`/api/*`). A exceção é a ponte
+  `src/routes/api/$.ts`, que carrega o backend apenas no servidor.
+- **`backend/` não importa `src/`.**
+- **`shared/` não importa nenhum dos dois.** Contém só lógica pura e tipos.
+
+Nos imports, use os atalhos `@/…` (frontend), `@backend/…` e `@shared/…`.
+
+Hoje o frontend e o backend sobem juntos no mesmo servidor (`npm run dev`). Isso mantém o cookie de sessão
+e a proteção contra CSRF simples, porque tudo está no mesmo endereço. Se um dia a API precisar rodar
+separada (por exemplo, na AWS), o `backend/` já é uma API Hono independente: basta um ponto de entrada
+próprio em Node, sem mexer na lógica.
 
 ## Como rodar localmente
 
@@ -188,7 +209,7 @@ são enviados: ficam em `.data/outbox/`.
 | `npm test` | Roda todos os testes |
 | `npm run test:security` | Só os testes do backend (autenticação e autorização) |
 | `npm run db:seed` | Popula o banco local com dados fictícios |
-| `npm run db:generate` | Gera uma migration depois de mudar `src/server/db/schema.ts` |
+| `npm run db:generate` | Gera uma migration depois de mudar `backend/db/schema.ts` |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
 

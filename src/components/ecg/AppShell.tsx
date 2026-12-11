@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { Activity, BarChart3, Bell, BrainCircuit, FileCheck2, HeartPulse, LayoutDashboard, ListOrdered, LogOut, Moon, Settings, Sun, Users, Wifi, WifiOff } from "lucide-react";
+import { Activity, BarChart3, Bell, BrainCircuit, FileCheck2, LayoutDashboard, ListOrdered, LogOut, Moon, Settings, Sun, Users, Wifi, WifiOff } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -10,6 +10,7 @@ import { useAck, useCentral, useSetAiOnline, useSimulateArrival } from "@/lib/ap
 import { logout, logoutEverywhere } from "@/lib/auth/actions";
 import { hasPermission, useAuth, usePermission } from "@/lib/auth/session";
 import { DemoBadge, fmtTime, useNow } from "./ui-bits";
+import { AppIcon } from "@/components/brand";
 
 /** Cada item declara a permissão exigida: o menu só mostra o que o perfil pode abrir. */
 const NAV = [
@@ -35,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader className="px-3 py-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"><HeartPulse className="h-4 w-4" /></div>
+              <AppIcon />
               <div className="leading-tight group-data-[collapsible=icon]:hidden">
                 <div className="text-sm font-semibold text-sidebar-accent-foreground">CardioTriagem</div>
                 <div className="text-[11px] text-sidebar-foreground/70">Priorização de ECG</div>

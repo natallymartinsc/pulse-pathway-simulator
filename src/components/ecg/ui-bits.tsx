@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FlaskConical, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { ExamStatus, Priority } from "@/lib/ecg/types";
+import type { ExamStatus, Priority } from "@shared/ecg/types";
 
 export const PRIORITY_LABEL: Record<Priority, string> = { P0: "Crítico", P1: "Alta", P2: "Intermediária", P3: "Rotina", NC: "Não classificado" };
 const PRIORITY_CLS: Record<Priority, string> = {

@@ -158,3 +158,15 @@
   0%, 100% { opacity: 1; } 50% { opacity: 0.35; }
 }
 @utility animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+/* Batimento do coração usado no indicador de carregamento (HeartLoader). */
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.14); }
+  20% { transform: scale(0.97); }
+  30% { transform: scale(1.1); }
+}
+@utility animate-heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat { animation: none; }
+}

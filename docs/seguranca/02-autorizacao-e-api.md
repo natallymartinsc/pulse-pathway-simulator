@@ -21,14 +21,14 @@ flowchart TD
 
 ## As três camadas de autorização
 
-1. **Função (RBAC)**: *este perfil pode laudar?* Mapa único em `src/server/auth/permissions.ts`.
+1. **Função (RBAC)**: *este perfil pode laudar?* Mapa único em `backend/auth/permissions.ts`.
    Rotas checam **permissões**, não `role === "ADMIN"`. Deny by default: o que não está no mapa é negado.
 2. **Escopo (multi-tenant)**: toda consulta filtra `organization_id = <organização do token>`
    **dentro do SQL**. Não buscamos tudo para filtrar depois em memória.
 3. **Objeto (ownership)**: ações de dono colocam a condição no próprio `UPDATE`:
 
 ```ts
-// src/server/modules/exams/exams.service.ts
+// backend/modules/exams/exams.service.ts
 await db.update(exams).set({ report: ... })
   .where(and(
     eq(exams.id, examId),
@@ -65,7 +65,7 @@ resolve corridas (dois médicos assumindo o mesmo exame: um recebe 204, o outro 
 | Alterar o próprio nome | `PATCH /api/users/me` | ✅ (só `name`) | ✅ | ✅ |
 
 Least privilege: o ADMIN gerencia a plataforma, mas **não lauda**: mais poder administrativo não implica
-poder clínico. Esta matriz é verificada linha a linha em `src/server/test/authorization.test.ts`.
+poder clínico. Esta matriz é verificada linha a linha em `backend/test/authorization.test.ts`.
 
 ## Frontend: rotas protegidas
 

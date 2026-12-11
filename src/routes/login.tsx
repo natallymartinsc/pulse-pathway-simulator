@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
-import { AppIcon } from "@/components/brand";
+import { HeartLogo } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -51,12 +51,10 @@ function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-sm">
-        <CardHeader>
-          <div className="mb-2 flex items-center gap-2">
-            <AppIcon />
-            <span className="font-semibold">CardioTriagem</span>
-          </div>
-          <CardTitle className="text-lg">{mode === "login" ? "Entrar" : "Recuperar senha"}</CardTitle>
+        <CardHeader className="items-center text-center">
+          <HeartLogo size={112} />
+          <span className="text-xl font-semibold tracking-tight">CardioTriagem</span>
+          <CardTitle className="pt-2 text-base font-medium text-muted-foreground">{mode === "login" ? "Entrar" : "Recuperar senha"}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="space-y-4" noValidate>

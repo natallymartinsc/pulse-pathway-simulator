@@ -10,7 +10,7 @@ import { useAck, useCentral, useSetAiOnline, useSimulateArrival } from "@/lib/ap
 import { logout, logoutEverywhere } from "@/lib/auth/actions";
 import { hasPermission, useAuth, usePermission } from "@/lib/auth/session";
 import { DemoBadge, fmtTime, useNow } from "./ui-bits";
-import { AppIcon } from "@/components/brand";
+import { HeartLogo } from "@/components/brand";
 
 /** Cada item declara a permissão exigida: o menu só mostra o que o perfil pode abrir. */
 const NAV = [
@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Sidebar collapsible="icon">
           <SidebarHeader className="px-3 py-4">
             <div className="flex items-center gap-2">
-              <AppIcon />
+              <HeartLogo size={32} alt="" />
               <div className="leading-tight group-data-[collapsible=icon]:hidden">
                 <div className="text-sm font-semibold text-sidebar-accent-foreground">CardioTriagem</div>
                 <div className="text-[11px] text-sidebar-foreground/70">Priorização de ECG</div>

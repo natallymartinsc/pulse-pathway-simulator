@@ -94,10 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" },
-      // Ícone da aba: .ico para compatibilidade (é o que o navegador pede em /favicon.ico) e PNG nítido.
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, sizes: "any" },
-      { rel: "icon", href: appIcon, type: "image/png" },
-      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
+      // Ícone da aba: o app-icon.png (nítido) é o principal; o .ico (mesmo desenho) fica de reserva
+      // para navegadores antigos. O "?v=" força o navegador a trocar um favicon que ficou em cache
+      // (o antigo do Lovable): ao mudar o ícone de novo, aumente esse número.
+      { rel: "icon", href: appIcon, type: "image/png", sizes: "512x512" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico?v=2`, sizes: "16x16 32x32 48x48 64x64" },
+      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png?v=2` },
     ],
   }),
   shellComponent: RootShell,
